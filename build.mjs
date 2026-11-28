@@ -3,6 +3,7 @@
 //
 //   node build.mjs           build; warns about missing launch facts
 //   node build.mjs --check   build, then exit 1 if any launch fact is missing
+//   node build.mjs --assume-launch   indexable build for Lighthouse audits only; do not commit its output
 //
 // Templates (src/) use a tiny syntax:
 //   {{path}}                 HTML-escaped value from the context (build fails if null)
@@ -25,6 +26,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // ---- launch readiness ------------------------------------------------------
 const missing = config.launchRequired.filter((p) => !isSet(get(config, p)));
 const launchReady = missing.length === 0;
+// --assume-launch: index as if every fact were present (for Lighthouse SEO audits only; never deploy this build).
+const indexable = launchReady || process.argv.includes('--assume-launch');
 
 // ---- derived values ----------------------------------------------------------
 const joinSet = (parts) => parts.filter(isSet).join(' · ');
@@ -34,7 +37,7 @@ const derived = {
   insuranceLineEn: joinSet([config.insurance.type, config.insurance.insurer, config.insurance.policyNumber && `policy ${config.insurance.policyNumber}`, config.insurance.area]),
   baseHost: new URL(config.site.baseUrl).host,
   year: new Date().getFullYear(),
-  robots: launchReady ? 'index, follow' : 'noindex, nofollow',
+  robots: indexable ? 'index, follow' : 'noindex, nofollow',
 };
 
 const pageUrl = (path) => `${config.site.baseUrl}/${path === 'index.html' ? '' : path}`;
@@ -142,7 +145,7 @@ writeFileSync(join(OUT, 'CNAME'), `${derived.baseHost}\n`);
 writeFileSync(join(OUT, '.nojekyll'), '');
 writeFileSync(
   join(OUT, 'robots.txt'),
-  launchReady ? `User-agent: *\nAllow: /\nSitemap: ${config.site.baseUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n',
+  indexable ? `User-agent: *\nAllow: /\nSitemap: ${config.site.baseUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n',
 );
 writeFileSync(
   join(OUT, 'sitemap.xml'),

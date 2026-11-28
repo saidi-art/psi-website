@@ -20,6 +20,10 @@ Built from the approved mockups in the dev brief (Drive: `index.html`, `en.html`
     node build.mjs --check    # same, but exits 1 while anything is missing (use before ads go live)
     node test/site.test.mjs   # browser checks (needs Playwright + Chromium)
 
+Lighthouse (mobile) is run against `node build.mjs --assume-launch`, which only
+switches indexing on so the SEO audit reflects the launch state. Never commit
+that output: rebuild with plain `node build.mjs` afterwards.
+
 ## No visible placeholders
 
 A `null` value in `site.config.json` is **left out** of every page — the
