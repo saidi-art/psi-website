@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+{{{jsonLd}}}
+</head>
+<body class="has-sticky" data-event-quote="{{events.quoteSubmit}}" data-event-call="{{events.callClick}}">
+{{> chrome-en}}
+
+<main id="contenu">
+<section id="top" class="wrap hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <span class="label">For estate agents &amp; property managers</span>
+    <h1 id="hero-title">Your properties, maintained with <em>site discipline.</em></h1>
+    <p>Turnovers between tenants, small works and grounds care. One point of contact, a clear quote and a photo report after every job.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="#devis">Request a quote</a>
+      <a class="btn btn-call" href="tel:{{contact.phoneTel}}" data-track="hero">{{> phone-icon}}<span><span class="visually-hidden">Call </span>{{contact.phoneDisplay}}</span></a>
+    </div>
+  </div>
+
+  <aside class="report" aria-label="Sample job report (template)">
+    <div class="report-head"><span>Sample job report</span><span>Template</span></div>
+    <p class="report-title">Turnover: two-room flat, end of tenancy</p>
+    <div class="slots" aria-hidden="true">
+      <div class="slot slot-a">Before</div>
+      <div class="slot slot-b">After</div>
+    </div>
+    <ul class="checklist">
+      <li><span>Filling and painting, living room</span><span class="status">Done</span></li>
+      <li><span>Bathroom sealant</span><span class="status">Done</span></li>
+      <li><span>Full clean</span><span class="status">Done</span></li>
+      <li><span>Note: kitchen tap needs replacing</span><span class="status status-pending">To approve</span></li>
+    </ul>
+    <p class="report-summary">3 items done · 1 to approve</p>
+  </aside>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <p>Leak, broken window, door that won't open? Call directly and we'll give you a call-out time on the phone.</p>
+    <a href="tel:{{contact.phoneTel}}" data-track="emergency_strip"><span>Call now</span></a>
+  </div>
+</div>
+
+<section id="prestations" class="wrap services" aria-labelledby="prestations-title">
+  <div class="section-head">
+    <h2 id="prestations-title">Services</h2>
+    <span class="label">Five trades, one point of contact</span>
+  </div>
+  <ol class="service-list">
+    <li class="service"><span class="num" aria-hidden="true">01</span><h3>End-of-tenancy turnover</h3><p>Cleaning, filling, painting and small repairs so the property can be relet quickly. Before and after photos for the inventory.</p></li>
+    <li class="service"><span class="num" aria-hidden="true">02</span><h3>Painting &amp; renovation</h3><p>Walls, ceilings, woodwork and common areas. Careful surface preparation, protected rooms and a clean finish.</p></li>
+    <li class="service"><span class="num" aria-hidden="true">03</span><h3>Small masonry</h3><p>Render patching, thresholds, steps, fixings and small concrete repairs.</p></li>
+    <li class="service"><span class="num" aria-hidden="true">04</span><h3>Grounds care</h3><p>Mowing, pruning, clearing and tidying residential grounds, as one-off jobs or on contract.</p></li>
+    <li class="service"><span class="num" aria-hidden="true">05</span><h3>General maintenance</h3><p>Locks, seals, fittings, small leaks and everyday call-outs in flats and common areas.</p></li>
+  </ol>
+</section>
+
+<section id="methode" class="method on-dark" aria-labelledby="methode-title">
+  <div class="wrap">
+    <div class="method-head">
+      <span class="label">Method</span>
+      <h2 id="methode-title">Run like a building site, <em>even for a bead of sealant.</em></h2>
+    </div>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">01</span><h3>Request</h3><p>Form, call or email.{{#if responseTime.en}} Reply within {{responseTime.en}}.{{/if}}</p></li>
+      <li><span class="num" aria-hidden="true">02</span><h3>Visit &amp; quote</h3><p>An itemised quote before any work starts.</p></li>
+      <li><span class="num" aria-hidden="true">03</span><h3>The job</h3><p>Access arranged with the agency or caretaker; the property is left clean.</p></li>
+      <li><span class="num" aria-hidden="true">04</span><h3>Report</h3><p>Before and after photos plus anything to watch, ready for the property's file.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="fondateur" class="wrap founder" aria-labelledby="fondateur-title">
+  <div class="founder-copy">
+    <span class="label">Founder</span>
+    <h2 id="fondateur-title">{{founder.name}}</h2>
+    <p>Trained in building and construction in Australia, and on sites in France and Australia since 2012 as assistant site manager, plant operator and formworker. Now I bring the same standards to your properties. Alongside the business, I'm studying architecture.</p>
+    {{#if founder.portfolioUrl}}<a class="text-link" href="{{founder.portfolioUrl}}"><span>See my architecture portfolio →</span></a>{{/if}}
+  </div>
+  <dl class="facts">
+    <dt>Training</dt><dd>Diploma of Building and Construction · Certificate IV in Building and Construction (Australia, 2013)</dd>
+    <dt>Recognition</dt><dd>ENIC-NARIC France statement of comparability (2026)</dd>
+    <dt>Licences</dt><dd>Carte BTP · CACES R482 · Driving licence (B)</dd>
+    {{#if insuranceLineEn}}<dt>Insurance</dt><dd>{{insuranceLineEn}}</dd>{{/if}}
+    <dt>Languages</dt><dd>French · English</dd>
+  </dl>
+</section>
+
+<section id="devis" class="quote" aria-labelledby="devis-title">
+  <div class="wrap">
+    <div class="quote-copy">
+      <span class="label">Free quote</span>
+      <h2 id="devis-title">Tell us about the job, <em>we'll get back to you.</em></h2>
+      <div class="quote-contact">
+        <a class="big link-paper" href="tel:{{contact.phoneTel}}" data-track="quote_section">{{contact.phoneDisplay}}</a>
+        <a class="mail link-paper" href="mailto:{{contact.email}}">{{contact.email}}</a>
+        <span class="muted">{{contact.locality}} · Oise (60) · North Île-de-France</span>
+      </div>
+      {{#if insuranceLineEn}}<p class="quote-ins">Insurance: {{insuranceLineEn}}</p>{{/if}}
+    </div>
+
+    <form id="quote-form" class="form" aria-labelledby="devis-title" method="post" action="{{form.htmlEndpoint}}" data-endpoint="{{form.ajaxEndpoint}}"
+      data-msg-errors-title="Please check:"
+      data-msg-name="Enter your name."
+      data-msg-email="The email address doesn't look valid."
+      data-msg-phone="The phone number doesn't look valid."
+      data-msg-phone-required="Enter your phone number."
+      data-msg-contact="Enter an email or a phone number (either is enough)."
+      data-msg-message="Briefly describe your request."
+      data-msg-consent="Tick the consent box to send your request."
+      data-msg-consent-record="Yes, accepted on the form (EN)"
+      data-msg-send-failed-html="Your request could not be sent. Call &lt;a href='tel:{{contact.phoneTel}}' data-track='form_error'&gt;{{contact.phoneDisplay}}&lt;/a&gt; or email &lt;a href='mailto:{{contact.email}}'&gt;{{contact.email}}&lt;/a&gt;.">
+      <div id="form-errors" class="form-errors" role="alert" tabindex="-1"></div>
+      <input type="hidden" name="_subject" value="Quote request — website (EN)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="{{page.url}}#devis">
+      <div class="honey" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+      <label class="field" for="f-nom">Name<input id="f-nom" name="nom" type="text" autocomplete="name" required></label>
+      <label class="field field-extra" for="f-agence">Agency or managing agent<input id="f-agence" name="agence" type="text" autocomplete="organization"></label>
+      <label class="field field-extra" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="contact-hint"></label>
+      <label class="field" for="f-tel">Phone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" aria-describedby="contact-hint"></label>
+      <label class="field" for="f-prestation">Service<select id="f-prestation" name="prestation">
+        <option>End-of-tenancy turnover</option>
+        <option>Painting &amp; renovation</option>
+        <option>Small masonry</option>
+        <option>Grounds care</option>
+        <option>General maintenance</option>
+      </select></label>
+      <label class="field field-extra" for="f-ville">Property town<input id="f-ville" name="ville" type="text" autocomplete="address-level2"></label>
+      <label class="field field-full" for="f-message">Your request<textarea id="f-message" name="message" rows="4" required></textarea></label>
+      <p id="contact-hint" class="hint field-full field-extra" style="margin:0">An email or a phone number is enough.</p>
+      <label class="consent" for="f-consent"><input id="f-consent" name="consentement" type="checkbox" value="yes" required><span>I agree that my details may be used to reply to this request. See the <a href="confidentialite.html" hreflang="fr">privacy policy <span lang="fr">(FR)</span></a>.</span></label>
+      <button type="submit" class="btn btn-ink">Send request</button>
+    </form>
+    <template id="form-success-template">
+      <div class="form-success" role="status" tabindex="-1">
+        <h3>Thank you, your request has been sent.</h3>
+        <p>We'll get back to you{{#if responseTime.en}} within {{responseTime.en}}{{/if}} by phone or email.</p>
+        <p>Urgent? Call <a class="link-paper" href="tel:{{contact.phoneTel}}" data-track="form_success" style="text-decoration:underline">{{contact.phoneDisplay}}</a>.</p>
+      </div>
+    </template>
+  </div>
+</section>
+</main>
+
+{{> footer-en}}
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+{{> head}}
+</head>
+<body class="has-sticky" data-event-quote="{{events.quoteSubmit}}" data-event-call="{{events.callClick}}">
+{{> chrome-fr}}
+
+<main id="contenu" class="wrap legal">
+  <div class="legal-inner">
+    <span class="label">Informations légales</span>
+    <h1>Conditions générales de vente</h1>
+    <p class="lead">Les présentes conditions s'appliquent aux prestations de maintenance, de remise en état, de peinture, de petite maçonnerie et d'espaces verts réalisées par {{site.name}}{{#if legal.siret}} (SIRET {{legal.siret}}){{/if}} pour ses clients : agences immobilières, syndics de copropriété, propriétaires et particuliers.</p>
+
+    <h2>1. Devis</h2>
+    <p>Chaque intervention fait l'objet d'un devis gratuit, détaillé par poste, établi après visite si nécessaire. Le devis est valable {{cgv.quoteValidityDays}} jours à compter de sa date d'émission.</p>
+
+    <h2>2. Commande</h2>
+    <p>La commande est ferme à réception du devis daté et signé avec la mention « bon pour accord », ou de son acceptation écrite par e-mail. Toute prestation non prévue au devis, constatée pendant l'intervention, est signalée au client et fait l'objet d'un devis complémentaire ; elle n'est réalisée qu'après son accord.</p>
+
+    <h2>3. Prix</h2>
+    <p>Les prix sont indiqués en euros sur le devis. {{#if legal.vatMention}}{{legal.vatMention}}{{/if}}</p>
+
+    <h2>4. Exécution des prestations</h2>
+    <p>La date d'intervention est convenue avec le client. L'accès aux lieux est organisé avec l'agence, le syndic, le gardien ou l'occupant. Les délais indiqués le sont à titre indicatif ; un retard ne peut justifier l'annulation de la commande que s'il dépasse un délai raisonnable notifié par écrit. Les lieux sont laissés propres en fin d'intervention.</p>
+
+    <h2>5. Fin d'intervention et compte rendu</h2>
+    <p>À la fin de chaque intervention, un compte rendu est remis au client, avec photos avant/après et points à surveiller. Le client peut formuler des réserves par écrit dans les 8 jours suivant sa réception.</p>
+
+    <h2>6. Paiement</h2>
+    <p>Les factures sont payables sous {{cgv.paymentTermsDays}} jours à compter de leur date d'émission, par virement ou par chèque, sans escompte pour paiement anticipé.</p>
+    <p>Pour les clients professionnels, tout retard de paiement entraîne de plein droit des pénalités calculées au taux de trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (articles L441-10 et D441-5 du Code de commerce).</p>
+
+    <h2>7. Garanties et assurance</h2>
+    <p>Les garanties légales (garantie de parfait achèvement, garantie biennale de bon fonctionnement, garantie décennale) s'appliquent selon la nature des travaux, dans les conditions prévues par le Code civil.</p>
+    {{#if insuranceLine}}<dl class="facts">
+      {{#if insurance.type}}<dt>Garantie</dt><dd>{{insurance.type}}</dd>{{/if}}
+      {{#if insurance.insurer}}<dt>Assureur</dt><dd>{{insurance.insurer}}</dd>{{/if}}
+      {{#if insurance.policyNumber}}<dt>N° de contrat</dt><dd>{{insurance.policyNumber}}</dd>{{/if}}
+      {{#if insurance.area}}<dt>Zone couverte</dt><dd>{{insurance.area}}</dd>{{/if}}
+    </dl>{{/if}}
+
+    <h2>8. Responsabilité</h2>
+    <p>{{site.name}} est responsable des prestations réalisées dans le cadre du devis accepté. Sa responsabilité ne peut être engagée pour des désordres antérieurs à l'intervention, ni pour des travaux réalisés par des tiers.</p>
+
+    <h2>9. Données personnelles</h2>
+    <p>Les données transmises par le client sont traitées conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    {{#if mediator.name}}<h2>10. Médiation</h2>
+    <p>Le client consommateur peut recourir gratuitement au médiateur de la consommation : {{mediator.name}}{{#if mediator.url}} (<a href="{{mediator.url}}">{{mediator.url}}</a>){{/if}}, après avoir adressé une réclamation écrite restée sans réponse satisfaisante.</p>{{/if}}
+
+    <h2>Droit applicable</h2>
+    <p>Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable est recherchée avant toute action. À défaut, et pour les clients professionnels, les tribunaux compétents sont ceux du ressort du siège de {{site.name}}.</p>
+  </div>
+</main>
+
+{{> footer-fr}}
+</body>
+</html>

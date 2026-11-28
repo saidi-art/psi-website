@@ -1,0 +1,20 @@
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="foot-id">
+      <strong>{{site.name}}</strong>
+      {{#if legalLine}}<span>{{legalLine}}</span>{{/if}}
+      {{#if insuranceLineEn}}<span>Insurance: {{insuranceLineEn}}</span>{{/if}}
+      <span class="foot-contact"><a href="tel:{{contact.phoneTel}}" data-track="footer">{{contact.phoneDisplay}}</a> · <a href="mailto:{{contact.email}}">{{contact.email}}</a></span>
+    </div>
+    <nav class="foot-nav" aria-label="Legal information">
+      <a href="mentions-legales.html" hreflang="fr">Legal notice <span lang="fr">(FR)</span></a>
+      <a href="confidentialite.html" hreflang="fr">Privacy <span lang="fr">(FR)</span></a>
+      <a href="cgv.html" hreflang="fr">Terms <span lang="fr">(FR)</span></a>
+    </nav>
+  </div>
+</footer>
+<div class="sticky-bar" role="navigation" aria-label="Quick contact">
+  <a class="call" href="tel:{{contact.phoneTel}}" data-track="sticky_bar">{{> phone-icon}}Call</a>
+  <a class="quote-link" href="{{page.home}}#devis">Quote</a>
+</div>
+<script src="assets/site.js" defer></script>

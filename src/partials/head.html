@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{page.url}}">
+<link rel="alternate" hreflang="fr" href="{{urls.fr}}">
+<link rel="alternate" hreflang="en" href="{{urls.en}}">
+<link rel="alternate" hreflang="x-default" href="{{urls.fr}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:url" content="{{page.url}}">
+{{#if page.isFr}}<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">{{/if}}{{#if page.isEn}}<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">{{/if}}
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#151515">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151515'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10H9' fill='none' stroke='%23F2C230' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">

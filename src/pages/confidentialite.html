@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+{{> head}}
+</head>
+<body class="has-sticky" data-event-quote="{{events.quoteSubmit}}" data-event-call="{{events.callClick}}">
+{{> chrome-fr}}
+
+<main id="contenu" class="wrap legal">
+  <div class="legal-inner">
+    <span class="label">RGPD</span>
+    <h1>Politique de confidentialité</h1>
+    <p class="lead">Ce site ne collecte des données personnelles que lorsque vous envoyez une demande de devis. Il ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité.</p>
+
+    <h2>Responsable du traitement</h2>
+    <p>{{site.name}}, {{founder.name}}{{#if legal.address}}, {{legal.address}}{{/if}}. Contact : <a href="mailto:{{contact.email}}">{{contact.email}}</a> · <a href="tel:{{contact.phoneTel}}" data-track="legal_page">{{contact.phoneDisplay}}</a>.</p>
+
+    <h2>Données collectées</h2>
+    <p>Par le formulaire de devis : nom, agence ou syndic, adresse e-mail, numéro de téléphone, prestation souhaitée, ville du bien et texte de votre demande, ainsi que votre accord (case cochée). Sur téléphone, le formulaire est réduit au nom, au téléphone, à la prestation et à la demande.</p>
+    <p>Seuls le nom, la demande, l'accord et un moyen de contact (e-mail ou téléphone) sont obligatoires.</p>
+
+    <h2>Finalité et base légale</h2>
+    <p>Ces données servent uniquement à répondre à votre demande, à établir un devis et à en assurer le suivi. Le traitement repose sur votre consentement et sur les mesures précontractuelles prises à votre demande (article 6.1 a et b du RGPD). Elles ne sont ni revendues, ni utilisées pour de la prospection sans votre accord.</p>
+
+    <h2>Destinataires</h2>
+    <p>Vos données sont lues uniquement par {{founder.name}}. Pour être acheminé par e-mail, le formulaire passe par le service {{form.provider}} (<a href="{{form.providerUrl}}">{{form.providerUrl}}</a>). Le site est hébergé par {{host.name}}, qui enregistre des journaux techniques (dont l'adresse IP) pour assurer le service. Ces prestataires peuvent traiter des données en dehors de l'Union européenne.</p>
+
+    <h2>Durée de conservation</h2>
+    <p>Une demande qui n'aboutit pas à une intervention est conservée 3 ans après le dernier échange, puis supprimée. Si elle aboutit, les données sont conservées pendant la relation commerciale ; les devis et factures sont ensuite archivés pendant la durée imposée par les obligations comptables (10 ans).</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à accéder à vos données, les faire corriger ou supprimer, vous opposer à leur traitement, en limiter l'usage, en obtenir une copie, et retirer votre accord à tout moment. Écrivez à <a href="mailto:{{contact.email}}">{{contact.email}}</a> ; une réponse vous est apportée sous un mois.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+
+    <h2>Cookies</h2>
+    <p>Aucun cookie ni traceur n'est déposé. Les polices de caractères sont hébergées sur ce site : votre navigateur ne contacte aucun service tiers pour les afficher. Si un outil de mesure ou de publicité est ajouté à l'avenir, il ne sera activé qu'après votre accord explicite, et refuser sera aussi simple qu'accepter.</p>
+  </div>
+</main>
+
+{{> footer-fr}}
+</body>
+</html>

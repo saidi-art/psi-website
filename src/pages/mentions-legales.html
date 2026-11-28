@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+{{> head}}
+</head>
+<body class="has-sticky" data-event-quote="{{events.quoteSubmit}}" data-event-call="{{events.callClick}}">
+{{> chrome-fr}}
+
+<main id="contenu" class="wrap legal">
+  <div class="legal-inner">
+    <span class="label">Informations légales</span>
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <dl class="facts">
+      <dt>Nom commercial</dt><dd>{{site.name}}</dd>
+      <dt>Exploitant</dt><dd>{{founder.name}}</dd>
+      {{#if legal.status}}<dt>Statut juridique</dt><dd>{{legal.status}}</dd>{{/if}}
+      {{#if legal.siret}}<dt>SIRET</dt><dd>{{legal.siret}}</dd>{{/if}}
+      {{#if legal.address}}<dt>Adresse</dt><dd>{{legal.address}}</dd>{{/if}}
+      <dt>Téléphone</dt><dd><a href="tel:{{contact.phoneTel}}" data-track="legal_page">{{contact.phoneDisplay}}</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:{{contact.email}}">{{contact.email}}</a></dd>
+      {{#if legal.vatMention}}<dt>TVA</dt><dd>{{legal.vatMention}}</dd>{{/if}}
+    </dl>
+
+    <h2>Directeur de la publication</h2>
+    <p>{{legal.publicationDirector}}</p>
+
+    <h2>Hébergeur</h2>
+    <p>{{host.name}}<br>{{host.address}}<br><a href="{{host.url}}">{{host.url}}</a></p>
+
+    {{#if insuranceLine}}<h2>Assurance professionnelle</h2>
+    <dl class="facts">
+      {{#if insurance.type}}<dt>Garantie</dt><dd>{{insurance.type}}</dd>{{/if}}
+      {{#if insurance.insurer}}<dt>Assureur</dt><dd>{{insurance.insurer}}</dd>{{/if}}
+      {{#if insurance.policyNumber}}<dt>N° de contrat</dt><dd>{{insurance.policyNumber}}</dd>{{/if}}
+      {{#if insurance.area}}<dt>Zone couverte</dt><dd>{{insurance.area}}</dd>{{/if}}
+    </dl>{{/if}}
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, la mise en page et les éléments graphiques de ce site appartiennent à {{site.name}}. Toute reproduction sans autorisation écrite est interdite.</p>
+    <p>Polices de caractères : Instrument Serif, Inter Tight et IBM Plex Mono, sous licence SIL Open Font License 1.1, hébergées sur ce site.</p>
+
+    <h2>Données personnelles</h2>
+    <p>Le traitement des données envoyées par le formulaire de devis est décrit dans la <a href="confidentialite.html">politique de confidentialité</a>. Ce site ne dépose aucun cookie.</p>
+  </div>
+</main>
+
+{{> footer-fr}}
+</body>
+</html>
