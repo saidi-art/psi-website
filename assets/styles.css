@@ -136,6 +136,7 @@ em{font-style:italic}
 .work-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .work-item{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--slot-a)}
 .work-item img{width:100%;height:100%;object-fit:cover;object-position:center}
+.work-item:first-child{grid-column:1/-1}
 
 /* Quote */
 .quote{border-top:1px solid var(--ink)}

@@ -65,15 +65,18 @@ function jsonLd() {
 
 // ---- work-photos gallery ------------------------------------------------------
 // Images are self-hosted: 1600 px source plus an 800 px copy for phones.
+// The first photo spans both desktop columns (lead tile), so it needs the full-width size hint.
+const TILE_SIZES = '(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(50vw - 52px), 588px';
+const LEAD_SIZES = '(max-width: 1280px) calc(100vw - 80px), 1200px';
 function galleryHtml(lang) {
-  const items = gallery.photos.map((p) => {
+  const items = gallery.photos.map((p, i) => {
     const alt = p.alt[lang];
     if (!alt) throw new Error(`gallery.json: ${p.file} has no ${lang} alt text`);
     const src = `assets/img/work/${p.file}.jpg`;
     const small = `assets/img/work/${p.file}-800.jpg`;
     for (const f of [src, small]) if (!existsSync(join(ROOT, f))) throw new Error(`gallery: missing ${f}`);
     const orient = p.width > p.height ? 'landscape' : 'portrait';
-    return `      <li class="work-item work-${orient}"><img src="${src}" srcset="${small} ${p.width / 2}w, ${src} ${p.width}w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(50vw - 52px), 588px" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
+    return `      <li class="work-item work-${orient}"><img src="${src}" srcset="${small} ${p.width / 2}w, ${src} ${p.width}w" sizes="${i === 0 ? LEAD_SIZES : TILE_SIZES}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
   });
   return `<ul class="work-grid" role="list">\n${items.join('\n')}\n    </ul>`;
 }
