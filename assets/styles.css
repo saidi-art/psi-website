@@ -269,8 +269,6 @@ em{font-style:italic}
   .work h2{font-size:36px;line-height:1.05}
   .work-head p{font-size:16px;line-height:1.55}
   .work-grid{grid-template-columns:1fr;gap:12px}
-  .work-item{aspect-ratio:auto}
-  .work-item img{height:auto}
   .quote .wrap{display:flex;flex-direction:column;gap:24px;padding-top:48px;padding-bottom:40px}
   .quote h2{font-size:36px;line-height:1.05}
   .quote-contact .big{font-size:28px}
