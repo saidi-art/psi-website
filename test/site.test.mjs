@@ -234,6 +234,36 @@ console.log('Gallery');
   }
 }
 
+console.log('Report card');
+{
+  const card = JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'report-card.json'), 'utf8'));
+  for (const [file, lang] of [['index.html', 'fr'], ['en.html', 'en']]) {
+    for (const w of [390, 1280]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/${file}`);
+      await page.evaluate(() => Promise.all([...document.querySelectorAll('.report img')].map((i) => i.decode().catch(() => 0))));
+      const r = await page.evaluate(() => ({
+        hidden: document.querySelector('.report .slots').getAttribute('aria-hidden'),
+        title: document.querySelector('.report-title').textContent,
+        items: [...document.querySelectorAll('.report .checklist li span:first-child')].map((e) => e.textContent),
+        imgs: [...document.querySelectorAll('.report .slot img')].map((i) => ({ src: i.getAttribute('src'), alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height'), loading: i.getAttribute('loading'), ok: i.complete && i.naturalWidth > 0 && /psi-ba-[a-z]+-[0-9](-400)?\.jpg$/.test(i.currentSrc), fit: getComputedStyle(i).objectFit, cover: Math.abs(i.clientWidth - i.parentElement.clientWidth) < 2 && Math.abs(i.clientHeight - i.parentElement.clientHeight) < 2 })),
+        labels: [...document.querySelectorAll('.report .slot-label')].map((e) => ({ t: e.textContent, v: e.offsetParent !== null })),
+      }));
+      const tag = `${w}px ${file}`;
+      const fill = await page.evaluate(() => { const h = document.querySelector('.hero'); const cs = getComputedStyle(h); return Math.round(document.querySelector('.report').getBoundingClientRect().width - (h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))); });
+      if (w <= 760) ok(Math.abs(fill) <= 1, `${tag}: report card fills the column on phones (off by ${fill}px)`);
+      ok(r.hidden === null, `${tag}: card photos are exposed to screen readers (no aria-hidden)`);
+      ok(r.title === card.title[lang] && r.items.join('|') === card.checklist.map((c) => c[lang]).join('|'), `${tag}: card title + checklist from report-card.json`);
+      ok(r.imgs.length === 2 && r.imgs[0].src === `assets/img/report/${card.before.file}.jpg` && r.imgs[1].src === `assets/img/report/${card.after.file}.jpg`, `${tag}: before/after photos wired (${card.before.file}, ${card.after.file})`);
+      ok(r.imgs[0].alt === card.before.alt[lang] && r.imgs[1].alt === card.after.alt[lang], `${tag}: card alt text (${lang})`);
+      ok(r.imgs.every((i) => i.w === '800' && i.h === '600' && i.loading === 'eager' && i.ok && i.fit === 'cover' && i.cover), `${tag}: 800x600 attrs, eager, loaded (400/800 via srcset), cover-filling the tile`);
+      ok(r.labels.length === 2 && r.labels[0].t === card.labels.before[lang] && r.labels[1].t === card.labels.after[lang] && r.labels.every((l) => l.v), `${tag}: Before/After labels visible on the photos`);
+      await ctx.close();
+    }
+  }
+}
+
 console.log('Head / SEO');
 for (const p of ['index.html', 'en.html']) {
   const html = readFileSync(join(DOCS, p), 'utf8');

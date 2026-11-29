@@ -19,6 +19,7 @@ const SRC = join(ROOT, 'src');
 const OUT = join(ROOT, 'docs');
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const gallery = JSON.parse(readFileSync(join(SRC, 'content', 'gallery.json'), 'utf8'));
+const card = JSON.parse(readFileSync(join(SRC, 'content', 'report-card.json'), 'utf8'));
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 const isSet = (v) => !(v === null || v === undefined || v === false || v === '' || (Array.isArray(v) && v.length === 0));
@@ -79,6 +80,30 @@ function galleryHtml(lang) {
     return `      <li class="work-item work-${orient}"><img src="${src}" srcset="${small} ${p.width / 2}w, ${src} ${p.width}w" sizes="${i === 0 ? LEAD_SIZES : TILE_SIZES}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
   });
   return `<ul class="work-grid" role="list">\n${items.join('\n')}\n    </ul>`;
+}
+
+// ---- hero sample report card --------------------------------------------------
+// Title, before/after photos (eager: the card is above the fold) and checklist.
+function cardHtml(lang) {
+  const slot = (key, cls) => {
+    const p = card[key];
+    const src = `assets/img/report/${p.file}.jpg`;
+    if (!existsSync(join(ROOT, src))) throw new Error(`report card: missing ${src}`);
+    if (!p.alt[lang]) throw new Error(`report-card.json: ${key} has no ${lang} alt text`);
+    const small = `assets/img/report/${p.file}-400.jpg`;
+    if (!existsSync(join(ROOT, small))) throw new Error(`report card: missing ${small}`);
+    // fetchpriority=low: eager (no pop-in) but behind the headline font, which is the LCP.
+    return `      <figure class="slot ${cls}"><img src="${src}" srcset="${small} 400w, ${src} 800w" sizes="(max-width: 760px) calc(50vw - 42px), 280px" width="800" height="600" alt="${esc(p.alt[lang])}" loading="eager" fetchpriority="low" decoding="async"><figcaption class="slot-label">${esc(card.labels[key][lang])}</figcaption></figure>`;
+  };
+  const items = card.checklist.map((it) => {
+    const st = it.pending ? card.status.pending[lang] : card.status.done[lang];
+    return `      <li><span>${esc(it[lang])}</span><span class="status${it.pending ? ' status-pending' : ''}">${esc(st)}</span></li>`;
+  });
+  return [
+    `<p class="report-title">${esc(card.title[lang])}</p>`,
+    `    <div class="slots">`, slot('before', 'slot-a'), slot('after', 'slot-b'), `    </div>`,
+    `    <ul class="checklist">`, ...items, `    </ul>`,
+  ].join('\n');
 }
 
 // ---- template engine ---------------------------------------------------------
@@ -152,6 +177,7 @@ for (const page of pages) {
     page: { ...page, url: pageUrl(page.out), altUrl: pageUrl(page.alt), isFr: page.lang === 'fr', isEn: page.lang === 'en' },
     urls: { fr: pageUrl('index.html'), en: pageUrl('en.html') },
     jsonLd: jsonLd(),
+    card: { html: cardHtml(page.lang) },
     gallery: { heading: gallery.heading[page.lang], intro: gallery.intro[page.lang], html: galleryHtml(page.lang) },
   };
   const html = render(readFileSync(join(SRC, 'pages', page.src), 'utf8'), ctx, page.src);
