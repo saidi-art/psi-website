@@ -189,6 +189,51 @@ console.log('Call tracking');
   await ctx.close();
 }
 
+console.log('Gallery');
+{
+  const gallery = JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'gallery.json'), 'utf8'));
+  for (const [file, lang] of [['index.html', 'fr'], ['en.html', 'en']]) {
+    const html = readFileSync(join(DOCS, file), 'utf8');
+    ok(!/drive\.google|googleusercontent/.test(html), `${file}: no Google Drive image URLs`);
+    for (const w of [390, 1280]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/${file}`);
+      const order = await page.evaluate(() => [...document.querySelectorAll('#chantiers h2, #fondateur, #chantiers, #devis, #prestations')].map((e) => e.id || e.tagName));
+      const info = await page.evaluate(async () => {
+        const imgs = [...document.querySelectorAll('.work-grid img')];
+        const lazyAttr = imgs.map((i) => i.getAttribute('loading'));
+        for (const img of imgs) { img.loading = 'eager'; }
+        await Promise.all(imgs.map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; })));
+        return {
+          heading: document.querySelector('#chantiers h2').textContent,
+          intro: document.querySelector('#chantiers .work-head p').textContent,
+          captions: document.querySelectorAll('#chantiers figcaption').length,
+          cols: getComputedStyle(document.querySelector('.work-grid')).gridTemplateColumns.split(' ').length,
+          tiles: [...document.querySelectorAll('.work-item')].map((li) => li.clientWidth / li.clientHeight),
+          imgs: imgs.map((i, n) => ({ src: i.getAttribute('src'), alt: i.alt, w: +i.getAttribute('width'), h: +i.getAttribute('height'), lazy: lazyAttr[n], dec: i.getAttribute('decoding'), loaded: i.naturalWidth > 0, distortion: Math.abs((i.clientWidth / i.clientHeight) - (i.naturalWidth / i.naturalHeight)), fit: getComputedStyle(i).objectFit })),
+        };
+      });
+      const tag = `${w}px ${file}`;
+      ok(info.heading === gallery.heading[lang] && info.intro === gallery.intro[lang], `${tag}: heading + intro from gallery.json`);
+      ok(info.imgs.length === gallery.photos.length && info.imgs.every((im, i) => im.src === `assets/img/work/${gallery.photos[i].file}.jpg`), `${tag}: ${gallery.photos.length} photos in brief order, self-hosted`);
+      ok(info.imgs.every((im, i) => im.alt === gallery.photos[i].alt[lang]), `${tag}: alt text matches the brief (${lang})`);
+      ok(info.imgs.every((im, i) => im.w === gallery.photos[i].width && im.h === gallery.photos[i].height && im.lazy === 'lazy' && im.dec === 'async'), `${tag}: width/height, lazy, async on every image`);
+      ok(info.imgs.every((im) => im.loaded), `${tag}: every image loads`);
+      ok(info.imgs.every((im) => im.fit === 'cover' || im.distortion < 0.02), `${tag}: no distorted image`);
+      ok(info.tiles.every((r) => Math.abs(r - 4 / 3) < 0.01), `${tag}: every tile is 4:3`);
+      ok(info.captions === 0, `${tag}: no visible captions`);
+      const spans = await page.evaluate(() => [...document.querySelectorAll('.work-item')].map((li) => Math.round(li.getBoundingClientRect().width)));
+      const full = await page.evaluate(() => Math.round(document.querySelector('.work-grid').getBoundingClientRect().width));
+      ok(spans[0] === full && (w <= 760 || spans.slice(1).every((x) => x < full * 0.6)), `${tag}: first photo is full width${w > 760 ? ', the rest in two columns (four even rows)' : ''}`);
+      ok(info.cols === (w <= 760 ? 1 : 2), `${tag}: ${w <= 760 ? 1 : 2} column(s)`);
+      const sec = await page.evaluate(() => { const ids = [...document.querySelectorAll('main > section')].map((s) => s.id); return ids; });
+      ok(sec.indexOf('prestations') < sec.indexOf('chantiers') && sec.indexOf('chantiers') === sec.indexOf('devis') - 1, `${tag}: gallery sits after services, directly before the quote block (${sec.join(' > ')})`);
+      await ctx.close();
+    }
+  }
+}
+
 console.log('Head / SEO');
 for (const p of ['index.html', 'en.html']) {
   const html = readFileSync(join(DOCS, p), 'utf8');
