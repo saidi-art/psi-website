@@ -1,0 +1,45 @@
+{
+  "_readme": "Work-photos gallery. Heading and intro are the only visible copy: retitling is an edit of these strings. Alt text per photo is from the Fo gallery brief (29 Nov 2026); no client names, addresses, places or dates. Files live in assets/img/work/ (1600 px source + -800 copy for phones).",
+
+  "heading": {
+    "fr": "Chantiers réalisés par Yacine Zairi",
+    "en": "Work by Yacine Zairi"
+  },
+  "intro": {
+    "fr": "Quelques chantiers de façade et de bardage réalisés avant la création de PSI.",
+    "en": "A few facade and cladding jobs completed before PSI was founded."
+  },
+
+  "photos": [
+    { "file": "psi-work-01", "width": 1600, "height": 1200,
+      "alt": { "fr": "Angle d'une maison à bardage gris anthracite fraîchement repeint, fenêtre blanche à auvent",
+               "en": "Finished corner of a house in freshly repainted charcoal-grey weatherboard, white awning window" } },
+    { "file": "psi-work-02", "width": 1600, "height": 1200,
+      "alt": { "fr": "Fenêtre coulissante masquée au ruban de peintre, bardage en cours de finition",
+               "en": "Sliding window masked with painter's tape during repainting" } },
+    { "file": "psi-work-03", "width": 1600, "height": 1200,
+      "alt": { "fr": "Angle de façade en cours de rénovation, fenêtres masquées, descentes en place",
+               "en": "Facade corner mid-renovation, masked windows, downpipes in place" } },
+    { "file": "psi-work-04", "width": 1600, "height": 1200,
+      "alt": { "fr": "Canalisations posées le long du bardage sous une fenêtre, coffret électrique visible",
+               "en": "Service pipes run along the base of a painted weatherboard wall" } },
+    { "file": "psi-work-05", "width": 1600, "height": 1200,
+      "alt": { "fr": "Élévation d'une maison en travaux, terrasse et bâche de protection au sol",
+               "en": "House elevation under renovation, deck and protective tarp on the ground" } },
+    { "file": "psi-work-06", "width": 1200, "height": 1600,
+      "alt": { "fr": "Bardage bois grisé par le temps avant repeinture, fenêtre blanche",
+               "en": "Sun-weathered timber cladding before repainting, white window" } },
+    { "file": "psi-work-07", "width": 1200, "height": 1600,
+      "alt": { "fr": "Détail des planches de bardage vieillies avant rénovation",
+               "en": "Close-up of weathered cladding boards before renovation" } },
+    { "file": "psi-work-08", "width": 1200, "height": 1600,
+      "alt": { "fr": "Gros plan sur la texture du bardage bois",
+               "en": "Close-up of the weatherboard texture" } },
+    { "file": "psi-work-09", "width": 1200, "height": 1600,
+      "alt": { "fr": "Lame de bardage neuve non peinte encastrée dans un bardage repeint",
+               "en": "New unpainted board fitted into repainted cladding" } },
+    { "file": "psi-work-10", "width": 1200, "height": 1600,
+      "alt": { "fr": "Planche à moitié repeinte : bord net entre le bois nu et la peinture anthracite",
+               "en": "Half-repainted board: clean edge between bare timber and fresh charcoal paint" } }
+  ]
+}

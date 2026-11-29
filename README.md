@@ -10,7 +10,10 @@ Built from the approved mockups in the dev brief (Drive: `index.html`, `en.html`
   details, insurance, mediator, response time, portfolio link, form endpoint,
   conversion-event names.
 - `src/pages/`, `src/partials/` — page templates.
-- `assets/` — stylesheet, script, self-hosted fonts (SIL OFL 1.1).
+- `assets/` — stylesheet, script, self-hosted fonts (SIL OFL 1.1), work photos
+  in `assets/img/work/` (1600 px source + `-800` copy for phones, EXIF stripped).
+- `src/content/gallery.json` — work-photos gallery: heading, intro, photo order
+  and FR/EN alt text. Retitling the section is an edit of two strings there.
 - `build.mjs` — renders `src/` + config into `docs/` (what GitHub Pages serves).
 - `docs/` — generated output, committed. Do not edit by hand.
 

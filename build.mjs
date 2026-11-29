@@ -18,6 +18,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const OUT = join(ROOT, 'docs');
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+const gallery = JSON.parse(readFileSync(join(SRC, 'content', 'gallery.json'), 'utf8'));
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 const isSet = (v) => !(v === null || v === undefined || v === false || v === '' || (Array.isArray(v) && v.length === 0));
@@ -60,6 +61,21 @@ function jsonLd() {
   };
   if (isSet(config.openingHours)) data.openingHours = config.openingHours;
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+// ---- work-photos gallery ------------------------------------------------------
+// Images are self-hosted: 1600 px source plus an 800 px copy for phones.
+function galleryHtml(lang) {
+  const items = gallery.photos.map((p) => {
+    const alt = p.alt[lang];
+    if (!alt) throw new Error(`gallery.json: ${p.file} has no ${lang} alt text`);
+    const src = `assets/img/work/${p.file}.jpg`;
+    const small = `assets/img/work/${p.file}-800.jpg`;
+    for (const f of [src, small]) if (!existsSync(join(ROOT, f))) throw new Error(`gallery: missing ${f}`);
+    const orient = p.width > p.height ? 'landscape' : 'portrait';
+    return `      <li class="work-item work-${orient}"><img src="${src}" srcset="${small} ${p.width / 2}w, ${src} ${p.width}w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(50vw - 52px), 588px" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
+  });
+  return `<ul class="work-grid" role="list">\n${items.join('\n')}\n    </ul>`;
 }
 
 // ---- template engine ---------------------------------------------------------
@@ -133,6 +149,7 @@ for (const page of pages) {
     page: { ...page, url: pageUrl(page.out), altUrl: pageUrl(page.alt), isFr: page.lang === 'fr', isEn: page.lang === 'en' },
     urls: { fr: pageUrl('index.html'), en: pageUrl('en.html') },
     jsonLd: jsonLd(),
+    gallery: { heading: gallery.heading[page.lang], intro: gallery.intro[page.lang], html: galleryHtml(page.lang) },
   };
   const html = render(readFileSync(join(SRC, 'pages', page.src), 'utf8'), ctx, page.src);
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
