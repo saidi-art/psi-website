@@ -1,0 +1,32 @@
+{
+  "_readme": "Hero sample job-report card. Photos: 800x600 web-ready crops in assets/img/report/ (EXIF stripped); the two unused files are wired-ready alternates, swap by changing `file`. Title and checklist wording awaits Yacine's OK (Fo brief, 29 Nov, section 4). The header labels and summary line stay in the page templates.",
+
+  "before": {
+    "file": "psi-ba-before-1",
+    "alt": { "fr": "Bardage délavé avant ravalement", "en": "Weathered cladding before the repaint" }
+  },
+  "after": {
+    "file": "psi-ba-after-2",
+    "alt": { "fr": "Bardage repeint, fin de chantier", "en": "Repainted cladding at the end of the job" }
+  },
+  "alternates": ["psi-ba-before-2", "psi-ba-after-1"],
+
+  "title": {
+    "fr": "Ravalement — bardage bois",
+    "en": "Repaint: timber weatherboards"
+  },
+  "checklist": [
+    { "fr": "Nettoyage et préparation du bardage", "en": "Cladding wash and prep", "pending": false },
+    { "fr": "Masquage des fenêtres", "en": "Windows masked", "pending": false },
+    { "fr": "Peinture du bardage, deux couches", "en": "Two coats on the boards", "pending": false },
+    { "fr": "Remarque : retrait du masquage après séchage", "en": "Note: masking comes off after drying", "pending": true }
+  ],
+  "status": {
+    "done": { "fr": "Fait", "en": "Done" },
+    "pending": { "fr": "À valider", "en": "To approve" }
+  },
+  "labels": {
+    "before": { "fr": "Avant", "en": "Before" },
+    "after": { "fr": "Après", "en": "After" }
+  }
+}
