@@ -1,0 +1,85 @@
+{
+  "_readme": "Single source of facts for the site. Edit here, then run `node build.mjs`. A null value is left out of every page (never shown as a placeholder). `node build.mjs --check` lists what is still missing before the ads go live.",
+
+  "site": {
+    "name": "Precision Services Immobiliers",
+    "baseUrl": "https://precision.kubeai.info"
+  },
+
+  "contact": {
+    "phoneDisplay": "06 05 67 65 98",
+    "phoneTel": "+33605676598",
+    "email": "Yacine@kubeai.info",
+    "locality": "Beauvais"
+  },
+
+  "founder": {
+    "name": "Yacine Zairi",
+    "portfolioUrl": null
+  },
+
+  "responseTime": {
+    "fr": null,
+    "en": null
+  },
+
+  "legal": {
+    "status": null,
+    "siret": null,
+    "address": null,
+    "vatMention": null,
+    "publicationDirector": "Yacine Zairi",
+    "textsApprovedByYacine": false
+  },
+
+  "insurance": {
+    "type": null,
+    "insurer": null,
+    "policyNumber": null,
+    "area": null
+  },
+
+  "mediator": {
+    "name": null,
+    "url": null
+  },
+
+  "cgv": {
+    "quoteValidityDays": 30,
+    "paymentTermsDays": 30
+  },
+
+  "openingHours": null,
+
+  "host": {
+    "name": "GitHub, Inc. (GitHub Pages)",
+    "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "url": "https://github.com"
+  },
+
+  "form": {
+    "provider": "FormSubmit",
+    "providerUrl": "https://formsubmit.co",
+    "ajaxEndpoint": "https://formsubmit.co/ajax/Yacine@kubeai.info",
+    "htmlEndpoint": "https://formsubmit.co/Yacine@kubeai.info"
+  },
+
+  "events": {
+    "quoteSubmit": "quote_form_submit",
+    "callClick": "call_click"
+  },
+
+  "launchRequired": [
+    "legal.status",
+    "legal.siret",
+    "legal.address",
+    "legal.vatMention",
+    "legal.textsApprovedByYacine",
+    "insurance.type",
+    "insurance.insurer",
+    "insurance.policyNumber",
+    "insurance.area",
+    "mediator.name",
+    "mediator.url"
+  ]
+}
